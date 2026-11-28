@@ -1,23 +1,5 @@
 [
   {
-    "slug": "simcoe-street-theatre",
-    "date": "2026-11-27",
-    "city": "Collingwood, ON",
-    "venue": "Simcoe Street Theatre",
-    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-stand-up-comedy-live-in-collingwood-6-pm-show-tickets-2004738078559",
-    "status": "on_sale",
-    "time": "6 PM"
-  },
-  {
-    "slug": "simcoe-street-theatre",
-    "date": "2026-11-27",
-    "city": "Collingwood, ON",
-    "venue": "Simcoe Street Theatre",
-    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-stand-up-comedy-live-in-collingwood-830-pm-show-tickets-1988930483617",
-    "status": "sold_out",
-    "time": "8:30 PM"
-  },
-  {
     "slug": "comedy-bar-toronto",
     "date": "2026-11-28",
     "city": "Toronto, ON",
