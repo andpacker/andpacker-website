@@ -1,15 +1,5 @@
 [
   {
-    "slug": "comedy-bar-toronto",
-    "date": "2026-11-28",
-    "city": "Toronto, ON",
-    "venue": "Comedy Bar - Toronto",
-    "ticketUrl": "https://comedybar.ca/shows/laugh-it-off",
-    "status": "sold_out",
-    "time": "7 PM",
-    "showType": "laugh_it_off"
-  },
-  {
     "slug": "society-clubhouse",
     "date": "2026-12-06",
     "city": "Toronto, ON",
