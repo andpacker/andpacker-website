@@ -73,6 +73,24 @@
     "time": "9 PM"
   },
   {
+    "slug": "whiplash-comedy",
+    "date": "2027-02-12",
+    "city": "Atlanta, GA",
+    "venue": "Whiplash Comedy",
+    "ticketUrl": "https://andpacker.com/presale",
+    "status": "coming_soon",
+    "time": "7 PM"
+  },
+  {
+    "slug": "whiplash-comedy",
+    "date": "2027-02-13",
+    "city": "Atlanta, GA",
+    "venue": "Whiplash Comedy",
+    "ticketUrl": "https://andpacker.com/presale",
+    "status": "coming_soon",
+    "time": "7 PM"
+  },
+  {
     "slug": "the-comedy-store-west-hollywood",
     "date": "2027-02-17",
     "city": "West Hollywood, CA",
