@@ -10,6 +10,15 @@
     "showType": "day_care_comedy"
   },
   {
+    "slug": "spotlight-comedy-club",
+    "date": "2026-12-31",
+    "city": "St. Catharines, ON",
+    "venue": "Spotlight Comedy Club",
+    "ticketUrl": "https://www.eventlinx.com/performance/d4761462-0b40-48a6-8520-3686a1ea8cfd",
+    "status": "on_sale",
+    "time": "10 PM"
+  },
+  {
     "slug": "skyline-comedy-club",
     "date": "2027-01-19",
     "city": "Appleton, WI",
