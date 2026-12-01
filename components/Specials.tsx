@@ -28,7 +28,7 @@ const SPECIALS: Special[] = [
     youtubeId: "qC5NNRB5c6Q",
     angelUrl: null,
     description: "Andrew's first clean comedy special. Put it on when family's over and not worry about who's in the room. Watch the whole thing free on YouTube.",
-    image: "/images/never-call-her-crazy.png",
+    image: "/images/never-call-her-crazy-youtube.jpg",
   },
   {
     title: "On Guard",

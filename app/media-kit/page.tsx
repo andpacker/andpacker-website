@@ -1040,7 +1040,7 @@ export default function MediaKitPage() {
             >
               <div className="aspect-video bg-gray-200 rounded-sm overflow-hidden">
                 <Image
-                  src="/images/never-call-her-crazy.png"
+                  src="/images/never-call-her-crazy-youtube.jpg"
                   alt="Never Call Her Crazy"
                   width={300}
                   height={168}
