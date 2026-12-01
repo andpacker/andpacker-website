@@ -15,6 +15,14 @@ interface Special {
 
 const SPECIALS: Special[] = [
   {
+    title: "Not American",
+    year: "2026",
+    youtubeId: "1l9E_RaNjt4",
+    angelUrl: null,
+    description: "Part one of Andrew's new special trilogy. Watch the whole thing free on YouTube. Also streaming on Sony's Live TV on PS5.",
+    image: "/images/not-american-youtube.jpg",
+  },
+  {
     title: "Never Call Her Crazy",
     year: "2026",
     youtubeId: "qC5NNRB5c6Q",
