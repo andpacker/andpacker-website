@@ -6,13 +6,13 @@ import Image from "next/image";
 // The special featured right under the hero. Swap this when a new special comes out.
 // The YouTube player only loads after a click, so it costs nothing on page load.
 const FEATURED = {
-  title: "Never Call Her Crazy",
-  youtubeId: "qC5NNRB5c6Q",
+  title: "Not American",
+  youtubeId: "1l9E_RaNjt4",
   year: "2026",
   // The thumbnail YouTube shows for the video (i.ytimg.com maxresdefault, 1280x720).
-  poster: "/images/never-call-her-crazy-youtube.jpg",
+  poster: "/images/not-american-youtube.jpg",
   description:
-    "Andrew's first clean comedy special. Put it on when family's over and not worry about who's in the room. Watch the whole thing free, right here.",
+    "Part one of Andrew's new special trilogy. Watch the whole thing free, right here. Also streaming on Sony's Live TV on PS5.",
 };
 
 export default function FeaturedSpecial() {
@@ -102,7 +102,7 @@ export default function FeaturedSpecial() {
             rel="noopener noreferrer"
             className="shrink-0 text-sm tracking-widest uppercase text-[#888] hover:text-white transition-colors"
           >
-            Watch on YouTube ↗
+            Watch free on YouTube ↗
           </a>
         </div>
       </div>
