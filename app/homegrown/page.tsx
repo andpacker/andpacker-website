@@ -73,7 +73,15 @@ export default async function HomegrownPage({
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {c.shows.map((s) => (
+                  {c.shows.map((s) =>
+                    !ticketUrl(s, aff) ? (
+                      <span
+                        key={s.label}
+                        className="border border-white/40 text-white font-[family-name:var(--font-display)] font-bold uppercase tracking-widest text-sm px-5 py-3"
+                      >
+                        {s.label}
+                      </span>
+                    ) : (
                     <a
                       key={s.label}
                       href={ticketUrl(s, aff)}
@@ -84,7 +92,8 @@ export default async function HomegrownPage({
                     >
                       {s.eventbriteId ? `${s.label} Tickets` : s.label}
                     </a>
-                  ))}
+                    )
+                  )}
                 </div>
               </li>
             ))}

@@ -27,8 +27,9 @@ test("every Eventbrite button carries the aff; venue links are untouched", () =>
     for (const s of c.shows) {
       const url = ticketUrl(s, "che")
       if (s.eventbriteId) assert.equal(url, `https://www.eventbrite.ca/e/${s.eventbriteId}?aff=che`)
-      else assert.equal(url, s.venueUrl)
-      assert.match(url, /^https:\/\//)
+      else if (s.venueUrl) assert.equal(url, s.venueUrl)
+      else assert.equal(url, "") // Tickets Soon: no link yet
+      if (url) assert.match(url, /^https:\/\//)
     }
   }
 })
@@ -89,9 +90,15 @@ const valid = (body: Record<string, unknown>) => {
 test("validate: city must be on the list, Other needs text, honeypot refused", () => {
   assert.equal(validateNotify({ email: "a@b.co", city: "Toronto, ON" }, NOTIFY_CITIES).ok, false)
   assert.equal(validateNotify({ email: "a@b.co", city: "Other", otherCity: "" }, NOTIFY_CITIES).ok, false)
-  assert.equal(validateNotify({ email: "a@b.co", city: "Regina, SK", hg_hp: "x" }, NOTIFY_CITIES).ok, false)
-  assert.equal(validateNotify({ email: "nope", city: "Regina, SK" }, NOTIFY_CITIES).ok, false)
+  assert.equal(validateNotify({ email: "a@b.co", city: "Halifax, NS", hg_hp: "x" }, NOTIFY_CITIES).ok, false)
+  assert.equal(validateNotify({ email: "nope", city: "Halifax, NS" }, NOTIFY_CITIES).ok, false)
   assert.ok(validateNotify({ email: "a@b.co", city: "Other", otherCity: "Thunder Bay" }, NOTIFY_CITIES).ok)
+})
+
+test("Regina is a stop with no link, and not in Notify Me", () => {
+  const r = RELEASED.find((c) => c.city === "Regina, SK")!
+  assert.ok(r && r.shows.every((s) => ticketUrl(s, "site") === ""))
+  assert.ok(!(NOTIFY_CITIES as readonly string[]).includes("Regina, SK"))
 })
 
 test("tags: notify tag + city tag; Other gets only its notify tag", () => {
@@ -120,7 +127,7 @@ test("existing person: source and city field left alone", async () => {
 test("bounced person is never retried; a failed tag is never reported as success", async () => {
   const k = fakeKit()
   k.subs.set("b@x.com", { id: 8, state: "bounced", fields: {}, tags: new Set() })
-  assert.equal((await joinNotify(k.kit, valid({ email: "b@x.com", city: "Regina, SK" }))).ok, false)
-  k.fail.add("tag:Regina, SK")
-  assert.equal((await joinNotify(k.kit, valid({ email: "c@x.com", city: "Regina, SK" }))).ok, false)
+  assert.equal((await joinNotify(k.kit, valid({ email: "b@x.com", city: "Moncton, NB" }))).ok, false)
+  k.fail.add("tag:Moncton, NB")
+  assert.equal((await joinNotify(k.kit, valid({ email: "c@x.com", city: "Moncton, NB" }))).ok, false)
 })

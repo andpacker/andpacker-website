@@ -83,19 +83,26 @@ export const RELEASED: City[] = [
   {
     city: "Calgary, AB",
     venue: "The Laugh Shop",
-    dates: "Apr 7 to 11",
+    dates: "Wed Apr 7 + Sun Apr 11",
     shows: [{ label: "Tickets", venueUrl: "https://laughshopcalgary.com/details/?slug=homegrown" }],
   },
   {
     city: "Edmonton, AB",
     venue: "The Comic Strip",
-    // The build plan has no confirmed date yet ("calendar says Apr 8"): the month only until it is read.
-    dates: "April",
+    // Andrew confirmed Dec 2: Thu 7:30; Fri 7:30 + 9:45; Sat 7:00 + 9:30. Sold on Tixr via the club's page.
+    dates: "Thu Apr 8 to Sat Apr 10",
     shows: [{ label: "Tickets", venueUrl: "https://events.thecomicstrip.ca/?search=homegrown%3A" }],
+  },
+  {
+    // Andrew, Dec 2: being locked in before the announce. No link until it is.
+    city: "Regina, SK",
+    venue: "The Artesian",
+    dates: "Sat May 1",
+    shows: [{ label: "Tickets Soon" }],
   },
 ]
 
-/** The ticket link for a show, with the visitor's aff code on our own Eventbrite events. */
+/** The ticket link for a show, with the visitor's aff code on our own Eventbrite events. "" = no link yet. */
 export function ticketUrl(show: Show, aff: string): string {
   if (show.eventbriteId) {
     return `https://www.eventbrite.ca/e/${show.eventbriteId}?aff=${encodeURIComponent(aff)}`
@@ -108,7 +115,6 @@ export const NOTIFY_CITIES = [
   "Halifax, NS",
   "Hamilton, ON",
   "Moncton, NB",
-  "Regina, SK",
   "Saskatoon, SK",
   "St. Catharines, ON",
   "Whitehorse, YT",
