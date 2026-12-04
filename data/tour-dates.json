@@ -19,6 +19,16 @@
     "time": "10 PM"
   },
   {
+    "slug": "comedy-bar-toronto",
+    "date": "2027-01-09",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Toronto",
+    "ticketUrl": "https://comedybar.ca/shows/laugh-it-off",
+    "status": "on_sale",
+    "time": "5 PM",
+    "showType": "laugh_it_off"
+  },
+  {
     "slug": "skyline-comedy-club",
     "date": "2027-01-19",
     "city": "Appleton, WI",
@@ -71,6 +81,16 @@
     "ticketUrl": "https://www.sisyphusbrewing.com/products/andrew-packer",
     "status": "on_sale",
     "time": "9 PM"
+  },
+  {
+    "slug": "comedy-bar-toronto",
+    "date": "2027-02-06",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Toronto",
+    "ticketUrl": "https://comedybar.ca/shows/laugh-it-off",
+    "status": "on_sale",
+    "time": "5 PM",
+    "showType": "laugh_it_off"
   },
   {
     "slug": "whiplash-comedy",
@@ -154,6 +174,16 @@
     "time": "7 PM"
   },
   {
+    "slug": "comedy-bar-toronto",
+    "date": "2027-04-04",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Toronto",
+    "ticketUrl": "https://comedybar.ca/shows/laugh-it-off",
+    "status": "on_sale",
+    "time": "7 PM",
+    "showType": "laugh_it_off"
+  },
+  {
     "slug": "tacoma-comedy-club-6th-and-proctor",
     "date": "2027-04-14",
     "city": "Tacoma, WA",
@@ -170,5 +200,25 @@
     "ticketUrl": "https://www.louisvillecomedy.com/shows/395459",
     "status": "on_sale",
     "time": "7 PM"
+  },
+  {
+    "slug": "comedy-bar-toronto",
+    "date": "2027-05-29",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Toronto",
+    "ticketUrl": "https://comedybar.ca/shows/laugh-it-off",
+    "status": "on_sale",
+    "time": "5 PM",
+    "showType": "laugh_it_off"
+  },
+  {
+    "slug": "comedy-bar-toronto",
+    "date": "2027-06-12",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Toronto",
+    "ticketUrl": "https://comedybar.ca/shows/laugh-it-off",
+    "status": "on_sale",
+    "time": "5 PM",
+    "showType": "laugh_it_off"
   }
 ]
