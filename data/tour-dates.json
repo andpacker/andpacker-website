@@ -165,6 +165,24 @@
     "time": "9:30 PM"
   },
   {
+    "slug": "loony-bin-comedy-club-wichita",
+    "date": "2027-03-10",
+    "city": "Wichita, KS",
+    "venue": "Loony Bin Comedy Club - Wichita",
+    "ticketUrl": "https://wichita.loonybincomedy.com/ShowDetails/ed2a9214-2b70-498a-a886-1c529a452372/bb17db1f-8d39-434b-87b2-479fa2d2ffa3/Andrew_Packer/Wichita_Loony_Bin",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
+    "slug": "loony-bin-comedy-club-tulsa",
+    "date": "2027-03-11",
+    "city": "Tulsa, OK",
+    "venue": "Loony Bin Comedy Club - Tulsa",
+    "ticketUrl": "https://tulsa.loonybincomedy.com/ShowDetails/7d75f62b-10fd-4457-8759-e386008d5d00/bca30415-8e4e-4ec5-817d-52222ac57427/Andrew_Packer/Tulsa_Loony_Bin",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
     "slug": "the-wise-hall",
     "date": "2027-03-19",
     "city": "Vancouver, BC",
