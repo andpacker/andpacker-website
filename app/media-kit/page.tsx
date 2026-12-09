@@ -206,6 +206,7 @@ const PRESS_LOGOS = [
   { file: "ctv.png",           name: "CTV",           year: "2026", cls: "max-h-12 w-auto" }, // 48px → 152×48 = 7,296 px²
   { file: "deadline.png",      name: "Deadline",      year: "2025", cls: "max-h-8 w-auto"  }, // 32px → 248×32 = 7,936 px²
   { file: "angel-studios.svg", name: "Angel Studios", year: "2026", cls: "h-12 w-auto"     }, // exact h (SVG is 32px natural, max-h won't scale up)
+  { file: "visa.svg",          name: "Visa",          year: "2026", cls: "h-10 w-auto"     }, // 40px → 123×40 = 4,920 px²; solid wordmark, so a smaller box matches the others' visual weight
 ];
 
 const PLATFORM_STATS = [
@@ -217,53 +218,62 @@ const PLATFORM_STATS = [
   { platform: "Live Tour", count: "26+", label: "DATES / YEAR" },
 ];
 
+// image = the video's own cover from TikTok / Instagram (9:16), cropped to 4:5 by CSS.
 const BRAND_GRID = [
   {
     name: "OPTIMUM",
     format: "MAN NEWS",
     url: "https://www.tiktok.com/@andpacker/video/7603834660698836244",
+    image: "/images/brand/work-optimum-1.jpg",
     note: "Renewed for a second integration",
   },
   {
     name: "OPTIMUM",
     format: "MAN NEWS, SECOND CAMPAIGN",
     url: "https://www.tiktok.com/@andpacker/video/7640243712605392149",
+    image: "/images/brand/work-optimum-2.jpg",
     note: null,
   },
   {
     name: "NISSAN",
     format: "SKETCH COMEDY",
     url: "https://www.tiktok.com/@andpacker/video/7349287739914767622",
+    image: "/images/brand/work-nissan.jpg",
     note: null,
   },
   {
     name: "PARAMOUNT+",
     format: "MAN NEWS",
     url: "https://www.instagram.com/p/Cy1VKDMvpKc/",
+    image: "/images/brand/work-paramount.jpg",
     note: null,
   },
   {
     name: "MINTIER MOUTHTAPE",
     format: "SKETCH COMEDY",
     url: "https://www.instagram.com/reel/DI6mx_Wp4Ly/",
+    image: "/images/brand/work-mintier.jpg",
     note: null,
   },
   {
     name: "COZEY",
     format: "LIFESTYLE",
     url: "https://www.tiktok.com/@andpacker/video/7314312960170593542",
+    image: "/images/brand/work-cozey.jpg",
     note: null,
   },
   {
     name: "BULLDOG",
     format: "MAN NEWS",
     url: "https://www.tiktok.com/@andpacker/video/7362283212845878533",
+    image: "/images/brand/work-bulldog.jpg",
     note: null,
   },
   {
     name: "FAT BASTARD BURRITO",
     format: "IRL",
     url: "https://www.instagram.com/reel/C5OzyidP_yM/",
+    image: "/images/brand/work-fatbastard.jpg",
     note: null,
   },
 ];
@@ -423,6 +433,7 @@ const HOW_I_WORK = [
 // ─── Brand grid thumbnail card ────────────────────────────────────────────────
 
 function BrandCard({ item }: { item: typeof BRAND_GRID[number] }) {
+  const platform = item.url.includes("tiktok.com") ? "TikTok" : "Instagram";
   return (
     <a
       href={item.url}
@@ -430,11 +441,27 @@ function BrandCard({ item }: { item: typeof BRAND_GRID[number] }) {
       rel="noopener noreferrer"
       className="group block"
     >
-      {/* Thumbnail placeholder — styled dark card with brand name */}
-      <div className="aspect-square bg-gray-900 flex items-center justify-center rounded-sm overflow-hidden relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-950" />
-        <span className="relative font-[family-name:var(--font-display)] font-black text-white text-center px-4 text-sm uppercase tracking-widest leading-tight group-hover:text-[#0D41CB] transition-colors">
-          {item.name}
+      {/* Video cover with a play button, so each card reads as a video to watch */}
+      <div className="relative aspect-[4/5] bg-gray-900 rounded-sm overflow-hidden">
+        <Image
+          src={item.image}
+          alt={`${item.name} ${platform} video`}
+          fill
+          sizes="(max-width: 767px) 50vw, 25vw"
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/90 shadow-lg group-hover:bg-[#0D41CB] group-hover:scale-110 transition-all duration-300">
+            <svg
+              className="w-5 h-5 md:w-6 md:h-6 ml-0.5 text-[#111111] group-hover:text-white transition-colors"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
         </span>
       </div>
       {/* Label block */}
@@ -442,8 +469,11 @@ function BrandCard({ item }: { item: typeof BRAND_GRID[number] }) {
         <p className="text-xs font-bold tracking-widest text-[#111111] uppercase">{item.name}</p>
         <p className="text-xs italic text-gray-500 mt-0.5">{item.format}</p>
         {item.note && (
-          <p className="text-xs text-[#0D41CB] mt-0.5">{item.note} &rarr;</p>
+          <p className="text-xs text-[#0D41CB] mt-0.5">{item.note}</p>
         )}
+        <p className="text-xs text-[#0D41CB] mt-1.5 group-hover:underline underline-offset-2">
+          Watch on {platform} &rarr;
+        </p>
       </div>
     </a>
   );
