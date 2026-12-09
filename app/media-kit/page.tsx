@@ -206,7 +206,20 @@ const PRESS_LOGOS = [
   { file: "ctv.png",           name: "CTV",           year: "2026", cls: "max-h-12 w-auto" }, // 48px → 152×48 = 7,296 px²
   { file: "deadline.png",      name: "Deadline",      year: "2025", cls: "max-h-8 w-auto"  }, // 32px → 248×32 = 7,936 px²
   { file: "angel-studios.svg", name: "Angel Studios", year: "2026", cls: "h-12 w-auto"     }, // exact h (SVG is 32px natural, max-h won't scale up)
-  { file: "visa.svg",          name: "Visa",          year: "2026", cls: "h-10 w-auto"     }, // 40px → 123×40 = 4,920 px²; solid wordmark, so a smaller box matches the others' visual weight
+];
+
+// Brands Andrew has made paid content for. Black-ink files in public/partners/ (recoloured from
+// each brand's own logo or Wikimedia Commons); shown with the same grey treatment as As Seen In.
+// Heights are set by eye so each mark carries about the same weight (~4,500-7,000 px²).
+const PARTNER_LOGOS = [
+  { file: "visa.svg",                name: "Visa",                cls: "h-10 w-auto" }, // 124×40
+  { file: "optimum.png",             name: "Optimum",             cls: "h-8 w-auto"  }, // 155×32
+  { file: "paramount-plus.svg",      name: "Paramount+",          cls: "h-10 w-auto" }, // 174×40, thin script
+  { file: "nissan.svg",              name: "Nissan",              cls: "h-6 w-auto"  }, // 170×24, wide wordmark
+  { file: "cozey.svg",               name: "Cozey",               cls: "h-9 w-auto"  }, // 140×36
+  { file: "bulldog.png",             name: "Bulldog Skincare",    cls: "h-16 w-auto" }, // 71×64, stacked mark
+  { file: "mintier.png",             name: "Mintier",             cls: "h-9 w-auto"  }, // 131×36
+  { file: "fat-bastard-burrito.png", name: "Fat Bastard Burrito", cls: "h-8 w-auto"  }, // 179×32
 ];
 
 const PLATFORM_STATS = [
@@ -956,6 +969,24 @@ export default function MediaKitPage() {
             controversy. Full script and final-cut review on every integration. Andrew only
             partners with products he&apos;d genuinely use.&rdquo;
           </p>
+        </div>
+      </section>
+
+      {/* ── 7b. BRAND PARTNERS (warm cream, same treatment as As Seen In) ─── */}
+      <section className="py-14 px-6" style={{ backgroundColor: "#F5F0EB" }}>
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-xs tracking-widest uppercase text-gray-500 mb-6">Brand Partners</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:gap-x-14">
+            {PARTNER_LOGOS.map((logo) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={logo.name}
+                src={`/partners/${logo.file}`}
+                alt={logo.name}
+                className={`${logo.cls} grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300`}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
