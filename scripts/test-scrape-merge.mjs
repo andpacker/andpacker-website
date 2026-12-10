@@ -993,6 +993,23 @@ console.log("\n=== mergeForward: presale rows ===");
   assert("coming_soon with blank fresh URL inherits presale URL (still coming_soon)", soonBlank.ticketUrl === PRESALE && soonBlank.status === "coming_soon", PRESALE, soonBlank.ticketUrl);
 }
 
+// ─── Venue-name overrides (the real helpers from scrape-tour-dates.js) ──────
+{
+  const { venueDisplayName, slugify } = createRequire(import.meta.url)("./scrape-tour-dates.js");
+  const row = (venue) => { const v = venueDisplayName(venue); return { venue: v, slug: slugify(v) }; };
+  for (const raw of ["Saw", "SAW", "saw", " Saw "]) {
+    const r = row(raw);
+    assert(`punchup venue ${JSON.stringify(raw)} -> Club SAW`, r.venue === "Club SAW", "Club SAW", r.venue);
+    assert(`punchup venue ${JSON.stringify(raw)} -> slug club-saw`, r.slug === "club-saw", "club-saw", r.slug);
+  }
+  for (const raw of ["Sawdust Room", "The Saw Mill", "Seesaw"]) {
+    const r = row(raw);
+    assert(`venue ${JSON.stringify(raw)} untouched`, r.venue === raw, raw, r.venue);
+  }
+  const simcoe = row("Simcoe Street theatre");
+  assert("other venues still title-cased", simcoe.venue === "Simcoe Street Theatre", "Simcoe Street Theatre", simcoe.venue);
+}
+
 // ─── Results summary ─────────────────────────────────────────────────────────
 console.log(`\n${"─".repeat(60)}`);
 console.log(`Tests run: ${passed + failed} | Passed: ${passed} | Failed: ${failed}`);

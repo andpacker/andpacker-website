@@ -131,6 +131,23 @@ const STATUS_OVERRIDES = {};
 // Add a line only for a show punchup gets wrong; delete it once punchup is fixed.
 const TIME_OVERRIDES = {};
 
+// Venue-name overrides: punchup's venue name (lowercased, whole name, exact match)
+// -> the name the site shows. The slug is built from the new name too.
+// Exact match only: "Saw" sits inside other words ("Sawdust"), so no partial matching.
+//
+// 2026-12-10: punchup names 67 Nicholas St, Ottawa "Saw"; the club is Club SAW.
+const VENUE_NAME_OVERRIDES = {
+  saw: "Club SAW",
+};
+
+// The venue name the site shows: an exact override wins (kept as written, never
+// title-cased), else titleCaseVenue.
+function venueDisplayName(raw) {
+  const v = (raw || "").trim();
+  const hit = VENUE_NAME_OVERRIDES[v.toLowerCase()];
+  return hit || titleCaseVenue(v);
+}
+
 function todayUTC() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -424,7 +441,7 @@ async function main() {
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const venue = titleCaseVenue(show.venue || "");
+    const venue = venueDisplayName(show.venue);
     // A show announced before tickets go on sale carries the presale link on
     // punchup: it lists as "coming_soon" (see ticketState in punchup-parse.js).
     const ticket = ticketState(show.status, show.ticketUrl);
@@ -622,7 +639,12 @@ async function main() {
   await browser.close();
 }
 
-main().catch((err) => {
-  reportFailure([`Scraper error: ${err && err.stack ? err.stack : err}`]);
-  process.exit(1);
-});
+// Run only when called directly; a test can require() the pure helpers below.
+if (require.main === module) {
+  main().catch((err) => {
+    reportFailure([`Scraper error: ${err && err.stack ? err.stack : err}`]);
+    process.exit(1);
+  });
+}
+
+module.exports = { venueDisplayName, slugify };
