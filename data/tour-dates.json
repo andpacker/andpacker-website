@@ -23,7 +23,7 @@
     "date": "2027-01-15",
     "city": "London, ON",
     "venue": "Comedy & Co.",
-    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a25852db9e348-02ec923fa9ba658-1f525637-e1000-1a25852db9e348",
+    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a25e6613dd3a5-0b7e9038361da-1f525637-e1000-1a25e6613dd3a5",
     "status": "on_sale",
     "time": "8 PM"
   },
@@ -126,7 +126,7 @@
     "venue": "The Comedy Store - West Hollywood",
     "ticketUrl": "https://events.leapevents.com/event/andrew-packer-2027-february17th",
     "status": "on_sale",
-    "time": "8 PM"
+    "time": "7:30 PM"
   },
   {
     "slug": "the-comedy-store-la-jolla",
@@ -201,6 +201,60 @@
     "time": "7 PM"
   },
   {
+    "slug": "helium-comedy-club-st-louis",
+    "date": "2027-03-24",
+    "city": "St. Louis, MO",
+    "venue": "Helium Comedy Club - St. Louis",
+    "ticketUrl": "https://st-louis.heliumcomedy.com/shows/399425",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "helium-comedy-club-indianapolis",
+    "date": "2027-03-25",
+    "city": "Indianapolis, IN",
+    "venue": "Helium Comedy Club - Indianapolis",
+    "ticketUrl": "https://indianapolis.heliumcomedy.com/shows/399426",
+    "status": "on_sale",
+    "time": "8 PM"
+  },
+  {
+    "slug": "helium-comedy-club-indianapolis",
+    "date": "2027-03-26",
+    "city": "Indianapolis, IN",
+    "venue": "Helium Comedy Club - Indianapolis",
+    "ticketUrl": "https://indianapolis.heliumcomedy.com/shows/399427",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "helium-comedy-club-indianapolis",
+    "date": "2027-03-26",
+    "city": "Indianapolis, IN",
+    "venue": "Helium Comedy Club - Indianapolis",
+    "ticketUrl": "https://indianapolis.heliumcomedy.com/shows/399428",
+    "status": "on_sale",
+    "time": "9:45 PM"
+  },
+  {
+    "slug": "helium-comedy-club-indianapolis",
+    "date": "2027-03-27",
+    "city": "Indianapolis, IN",
+    "venue": "Helium Comedy Club - Indianapolis",
+    "ticketUrl": "https://indianapolis.heliumcomedy.com/shows/399429",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "helium-comedy-club-indianapolis",
+    "date": "2027-03-27",
+    "city": "Indianapolis, IN",
+    "venue": "Helium Comedy Club - Indianapolis",
+    "ticketUrl": "https://indianapolis.heliumcomedy.com/shows/399430",
+    "status": "on_sale",
+    "time": "10 PM"
+  },
+  {
     "slug": "comedy-bar-toronto",
     "date": "2027-04-04",
     "city": "Toronto, ON",
@@ -220,6 +274,51 @@
     "time": "7 PM"
   },
   {
+    "slug": "helium-comedy-club-portland",
+    "date": "2027-04-15",
+    "city": "Portland, OR",
+    "venue": "Helium Comedy Club - Portland",
+    "ticketUrl": "https://portland.heliumcomedy.com/shows/399431",
+    "status": "on_sale",
+    "time": "8 PM"
+  },
+  {
+    "slug": "helium-comedy-club-portland",
+    "date": "2027-04-16",
+    "city": "Portland, OR",
+    "venue": "Helium Comedy Club - Portland",
+    "ticketUrl": "https://portland.heliumcomedy.com/shows/399432",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "helium-comedy-club-portland",
+    "date": "2027-04-16",
+    "city": "Portland, OR",
+    "venue": "Helium Comedy Club - Portland",
+    "ticketUrl": "https://portland.heliumcomedy.com/shows/399433",
+    "status": "on_sale",
+    "time": "9:45 PM"
+  },
+  {
+    "slug": "helium-comedy-club-portland",
+    "date": "2027-04-17",
+    "city": "Portland, OR",
+    "venue": "Helium Comedy Club - Portland",
+    "ticketUrl": "https://portland.heliumcomedy.com/shows/399434",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "helium-comedy-club-portland",
+    "date": "2027-04-17",
+    "city": "Portland, OR",
+    "venue": "Helium Comedy Club - Portland",
+    "ticketUrl": "https://portland.heliumcomedy.com/shows/399435",
+    "status": "on_sale",
+    "time": "10 PM"
+  },
+  {
     "slug": "louisville-comedy-club",
     "date": "2027-05-13",
     "city": "Louisville, KY",
@@ -237,6 +336,42 @@
     "status": "on_sale",
     "time": "5 PM",
     "showType": "laugh_it_off"
+  },
+  {
+    "slug": "goodnights-comedy-club",
+    "date": "2027-06-04",
+    "city": "Raleigh, NC",
+    "venue": "Goodnights Comedy Club",
+    "ticketUrl": "https://www.goodnightscomedy.com/shows/399436",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "goodnights-comedy-club",
+    "date": "2027-06-04",
+    "city": "Raleigh, NC",
+    "venue": "Goodnights Comedy Club",
+    "ticketUrl": "https://www.goodnightscomedy.com/shows/399437",
+    "status": "on_sale",
+    "time": "9:45 PM"
+  },
+  {
+    "slug": "goodnights-comedy-club",
+    "date": "2027-06-05",
+    "city": "Raleigh, NC",
+    "venue": "Goodnights Comedy Club",
+    "ticketUrl": "https://www.goodnightscomedy.com/shows/399438",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "goodnights-comedy-club",
+    "date": "2027-06-05",
+    "city": "Raleigh, NC",
+    "venue": "Goodnights Comedy Club",
+    "ticketUrl": "https://www.goodnightscomedy.com/shows/399439",
+    "status": "on_sale",
+    "time": "10 PM"
   },
   {
     "slug": "comedy-bar-toronto",
