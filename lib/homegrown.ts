@@ -94,11 +94,11 @@ export const RELEASED: City[] = [
     shows: [{ label: "Tickets", venueUrl: "https://events.thecomicstrip.ca/?search=homegrown%3A" }],
   },
   {
-    // Andrew, Dec 2: being locked in before the announce. No link until it is.
+    // Our own Eventbrite event (presale Dec 9, public Dec 10 at noon ET).
     city: "Regina, SK",
     venue: "The Artesian",
     dates: "Sat May 1",
-    shows: [{ label: "Tickets Soon" }],
+    shows: [{ label: "7:00 PM", eventbriteId: "2005922389866" }],
   },
 ]
 

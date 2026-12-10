@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Nav from "@/components/Nav"
+import Image from "next/image"
 import Footer from "@/components/Footer"
 import HomegrownNotifyForm from "@/components/HomegrownNotifyForm"
 import { RELEASED, affFor, ticketUrl } from "@/lib/homegrown"
@@ -45,12 +46,17 @@ export default async function HomegrownPage({
             they&apos;re back for one tour.
           </p>
 
-          {/* Poster slot: placeholder until lane hg-poster delivers the 4x5 tour poster. */}
-          <div
-            data-poster-slot
-            className="mt-10 mx-auto w-full max-w-md aspect-[4/5] border border-dashed border-white/25 flex items-center justify-center text-white/40 uppercase tracking-widest text-sm"
-          >
-            Tour poster
+          {/* The approved v2 4x5 tour poster (Dec 7). */}
+          <div className="mt-10 mx-auto w-full max-w-md">
+            <Image
+              src="/homegrown-tour-2027-poster.jpg"
+              alt="Homegrown Live Comedy Tour 2027 poster: Andrew Packer, Che Durena and Jacob Balshin. Montreal Mar 4, Ottawa Mar 6, Toronto Mar 12 + 13, Vancouver Mar 19, Victoria Mar 20, Calgary Apr 7 + 11, Edmonton Apr 8-10, Regina May 1."
+              width={1080}
+              height={1350}
+              priority
+              sizes="(min-width: 768px) 448px, 100vw"
+              className="w-full h-auto"
+            />
           </div>
         </section>
 

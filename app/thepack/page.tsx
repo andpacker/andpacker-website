@@ -3,7 +3,6 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import EmailSignup from "@/components/EmailSignup";
 import Footer from "@/components/Footer";
-import PresaleLine from "@/components/PresaleLine";
 
 export const metadata: Metadata = {
   title: "Join the Pack | Andrew Packer",
@@ -88,8 +87,6 @@ export default function ThePackPage() {
             <p className="text-white/85 text-lg md:text-xl leading-relaxed mb-8 max-w-md mx-auto">
               Tell me your city and I&apos;ll let you know the moment I add a show near you.
             </p>
-
-            <PresaleLine />
 
             <EmailSignup bare compact source="thepack" buttonLabel="Join the Pack" />
 

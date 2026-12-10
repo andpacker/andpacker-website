@@ -39,10 +39,11 @@ test("no staged event id anywhere in the page data", () => {
   for (const id of STAGED) assert.ok(!blob.includes(id), `staged id ${id} is on the page`)
 })
 
-test("released Eventbrite shows are exactly the six from the city table", () => {
+test("released Eventbrite shows are exactly the seven going public Dec 10 (six + Regina)", () => {
   const ids = RELEASED.flatMap((c) => c.shows.map((s) => s.eventbriteId).filter(Boolean)).sort()
   assert.deepEqual(ids, [
     "2005497166010", "2005515784699", "2005517490802", "2005517503841", "2005618120789", "2005618321389",
+    "2005922389866",
   ])
 })
 
@@ -95,9 +96,10 @@ test("validate: city must be on the list, Other needs text, honeypot refused", (
   assert.ok(validateNotify({ email: "a@b.co", city: "Other", otherCity: "Thunder Bay" }, NOTIFY_CITIES).ok)
 })
 
-test("Regina is a stop with no link, and not in Notify Me", () => {
+test("Regina links to its own Eventbrite event, and is not in Notify Me", () => {
   const r = RELEASED.find((c) => c.city === "Regina, SK")!
-  assert.ok(r && r.shows.every((s) => ticketUrl(s, "site") === ""))
+  assert.ok(r && r.shows.length === 1)
+  assert.equal(ticketUrl(r.shows[0], "site"), "https://www.eventbrite.ca/e/2005922389866?aff=site")
   assert.ok(!(NOTIFY_CITIES as readonly string[]).includes("Regina, SK"))
 })
 
