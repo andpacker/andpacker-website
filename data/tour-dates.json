@@ -23,7 +23,7 @@
     "date": "2027-01-15",
     "city": "London, ON",
     "venue": "Comedy & Co.",
-    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a25e6613dd3a5-0b7e9038361da-1f525637-e1000-1a25e6613dd3a5",
+    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a263fb08b92e8-048afd4fabf55d-1f525637-e1000-1a263fb08ba2e8",
     "status": "on_sale",
     "time": "8 PM"
   },
@@ -174,6 +174,42 @@
     "time": "9:30 PM"
   },
   {
+    "slug": "théâtre-sainte-catherine",
+    "date": "2027-03-04",
+    "city": "Montréal, QC",
+    "venue": "Théâtre Sainte-Catherine",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005618120789",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
+    "slug": "théâtre-sainte-catherine",
+    "date": "2027-03-04",
+    "city": "Montréal, QC",
+    "venue": "Théâtre Sainte-Catherine",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005618321389",
+    "status": "on_sale",
+    "time": "9:30 PM"
+  },
+  {
+    "slug": "club-saw",
+    "date": "2027-03-06",
+    "city": "Ottawa, ON",
+    "venue": "Club SAW",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005497166010",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "club-saw",
+    "date": "2027-03-06",
+    "city": "Ottawa, ON",
+    "venue": "Club SAW",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005515784699",
+    "status": "on_sale",
+    "time": "10 PM"
+  },
+  {
     "slug": "loony-bin-comedy-club-wichita",
     "date": "2027-03-10",
     "city": "Wichita, KS",
@@ -192,13 +228,76 @@
     "time": "7 PM"
   },
   {
+    "slug": "comedy-bar-danforth",
+    "date": "2027-03-12",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Danforth",
+    "ticketUrl": "https://comedybar.ca/shows/homegrown-comedy-tour",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
+    "slug": "comedy-bar-danforth",
+    "date": "2027-03-12",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Danforth",
+    "ticketUrl": "https://comedybar.ca/shows/homegrown-comedy-tour",
+    "status": "on_sale",
+    "time": "9 PM"
+  },
+  {
+    "slug": "comedy-bar-danforth",
+    "date": "2027-03-13",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Danforth",
+    "ticketUrl": "https://comedybar.ca/shows/homegrown-comedy-tour",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
+    "slug": "comedy-bar-danforth",
+    "date": "2027-03-13",
+    "city": "Toronto, ON",
+    "venue": "Comedy Bar - Danforth",
+    "ticketUrl": "https://comedybar.ca/shows/homegrown-comedy-tour",
+    "status": "on_sale",
+    "time": "9 PM"
+  },
+  {
     "slug": "the-wise-hall",
     "date": "2027-03-19",
     "city": "Vancouver, BC",
     "venue": "The Wise Hall",
-    "ticketUrl": "https://andpacker.com/presale",
-    "status": "coming_soon",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005517490802",
+    "status": "on_sale",
     "time": "7 PM"
+  },
+  {
+    "slug": "the-wise-hall",
+    "date": "2027-03-19",
+    "city": "Vancouver, BC",
+    "venue": "The Wise Hall",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005517503841",
+    "status": "on_sale",
+    "time": "9:30 PM"
+  },
+  {
+    "slug": "ok-dope",
+    "date": "2027-03-20",
+    "city": "Victoria, BC",
+    "venue": "Ok, Dope",
+    "ticketUrl": "https://tickets.ok-dope.com/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
+    "slug": "ok-dope",
+    "date": "2027-03-20",
+    "city": "Victoria, BC",
+    "venue": "Ok, Dope",
+    "ticketUrl": "https://tickets.ok-dope.com/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour",
+    "status": "on_sale",
+    "time": "10 PM"
   },
   {
     "slug": "helium-comedy-club-st-louis",
@@ -265,6 +364,51 @@
     "showType": "laugh_it_off"
   },
   {
+    "slug": "the-comic-strip-live",
+    "date": "2027-04-08",
+    "city": "Edmonton, AB",
+    "venue": "The Comic Strip Live",
+    "ticketUrl": "https://www.tixr.com/groups/comicstripedmonton/events/homegrown-live-comedy-tour-2027-216998",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "the-comic-strip-live",
+    "date": "2027-04-09",
+    "city": "Edmonton, AB",
+    "venue": "The Comic Strip Live",
+    "ticketUrl": "https://www.tixr.com/groups/comicstripedmonton/events/homegrown-live-comedy-tour-2027-217000",
+    "status": "on_sale",
+    "time": "7:30 PM"
+  },
+  {
+    "slug": "the-comic-strip-live",
+    "date": "2027-04-09",
+    "city": "Edmonton, AB",
+    "venue": "The Comic Strip Live",
+    "ticketUrl": "https://www.tixr.com/groups/comicstripedmonton/events/homegrown-live-comedy-tour-2027-217004",
+    "status": "on_sale",
+    "time": "9:45 PM"
+  },
+  {
+    "slug": "the-comic-strip-live",
+    "date": "2027-04-10",
+    "city": "Edmonton, AB",
+    "venue": "The Comic Strip Live",
+    "ticketUrl": "https://www.tixr.com/groups/comicstripedmonton/events/homegrown-live-comedy-tour-2027-217005",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
+    "slug": "the-comic-strip-live",
+    "date": "2027-04-10",
+    "city": "Edmonton, AB",
+    "venue": "The Comic Strip Live",
+    "ticketUrl": "https://www.tixr.com/groups/comicstripedmonton/events/homegrown-live-comedy-tour-2027-217006",
+    "status": "on_sale",
+    "time": "9:30 PM"
+  },
+  {
     "slug": "tacoma-comedy-club-6th-and-proctor",
     "date": "2027-04-14",
     "city": "Tacoma, WA",
@@ -317,6 +461,15 @@
     "ticketUrl": "https://portland.heliumcomedy.com/shows/399435",
     "status": "on_sale",
     "time": "10 PM"
+  },
+  {
+    "slug": "the-artesian",
+    "date": "2027-05-01",
+    "city": "Regina, SK",
+    "venue": "The Artesian",
+    "ticketUrl": "https://www.eventbrite.ca/e/andrew-packer-che-durena-jacob-balshin-live-homegrown-comedy-tour-tickets-2005922389866",
+    "status": "on_sale",
+    "time": "7 PM"
   },
   {
     "slug": "louisville-comedy-club",
