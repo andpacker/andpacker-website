@@ -19,6 +19,16 @@
     "showType": "laugh_it_off"
   },
   {
+    "slug": "society-clubhouse",
+    "date": "2027-01-10",
+    "city": "Toronto, ON",
+    "venue": "Society Clubhouse",
+    "ticketUrl": "https://www.eventbrite.ca/e/day-care-comedy-bring-baby-to-stand-up-for-grown-ups-to-west-tickets-2004872336127",
+    "status": "on_sale",
+    "time": "1 PM",
+    "showType": "day_care_comedy"
+  },
+  {
     "slug": "comedy-co",
     "date": "2027-01-15",
     "city": "London, ON",
@@ -26,6 +36,16 @@
     "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a263fb08b92e8-048afd4fabf55d-1f525637-e1000-1a263fb08ba2e8",
     "status": "on_sale",
     "time": "8 PM"
+  },
+  {
+    "slug": "reids-distillery",
+    "date": "2027-01-17",
+    "city": "Toronto, ON",
+    "venue": "Reid's Distillery",
+    "ticketUrl": "https://www.eventbrite.ca/e/day-care-comedy-bring-baby-to-stand-up-for-grown-ups-to-east-tickets-2004872340139",
+    "status": "on_sale",
+    "time": "1 PM",
+    "showType": "day_care_comedy"
   },
   {
     "slug": "society-clubhouse",
@@ -106,8 +126,8 @@
     "date": "2027-02-12",
     "city": "Atlanta, GA",
     "venue": "Whiplash Comedy",
-    "ticketUrl": "https://andpacker.com/presale",
-    "status": "coming_soon",
+    "ticketUrl": "https://tickets.whiplashcomedy.com/events/andrew-packer-feb-12th-2027",
+    "status": "on_sale",
     "time": "7 PM"
   },
   {
@@ -115,8 +135,8 @@
     "date": "2027-02-13",
     "city": "Atlanta, GA",
     "venue": "Whiplash Comedy",
-    "ticketUrl": "https://andpacker.com/presale",
-    "status": "coming_soon",
+    "ticketUrl": "https://tickets.whiplashcomedy.com/events/andrew-packer-feb-13th-2027",
+    "status": "on_sale",
     "time": "7 PM"
   },
   {
