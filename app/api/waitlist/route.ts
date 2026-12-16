@@ -1,4 +1,4 @@
-import { tourDates } from "@/lib/tour";
+import { waitlistableShows } from "@/lib/laughitoff";
 import {
   findSubscriber,
   getOrCreateTagId,
@@ -14,7 +14,7 @@ const SAVE_ERROR = "Could not save. Try again.";
 
 // Waitlist for a sold-out show, or the presale list for a show announced before
 // tickets go on sale. The client names the show; every tag is derived here from
-// tour-dates.json, so this public endpoint can only ever apply tags that belong
+// tour-dates.json (and lib/laughitoff.ts PLANNED), so this public endpoint can only ever apply tags that belong
 // to a real sold-out or coming-soon show.
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -34,7 +34,9 @@ export async function POST(req: Request) {
     return Response.json({ error: "Enter a valid email address." }, { status: 400 });
   }
 
-  const show = findWaitlistShow(tourDates, body.date, body.slug, body.time);
+  // tour-dates.json plus the booked Laugh It Off dates not on punchup yet
+  // (lib/laughitoff.ts PLANNED), all coming soon.
+  const show = findWaitlistShow(waitlistableShows(), body.date, body.slug, body.time);
   if (!show) {
     return Response.json({ error: "This show has no waitlist." }, { status: 400 });
   }
