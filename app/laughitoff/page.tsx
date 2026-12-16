@@ -12,7 +12,8 @@ import { getTodayYMD } from "@/app/shows/[slug]/venueShows"
 // ever "an actual therapist of 35 years": no name, no family relationship,
 // never "licensed". Faces-free artwork only (US visa safety, as on the US page).
 
-// Hourly, so a passed date drops off and punchup status changes show up.
+// Hourly, so a passed date drops off. tour-dates.json is bundled at build, so
+// punchup status changes arrive with the scraper's next commit (a redeploy).
 export const revalidate = 3600
 
 const PAGE_URL = "https://andpacker.com/laughitoff"

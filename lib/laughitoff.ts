@@ -7,7 +7,7 @@ import { tourDates, type Show } from "@/lib/tour"
 // whose tickets are not on sale yet. They list as "Tickets Soon" with the same
 // Notify Me sign-up as a coming-soon tour date (components/WaitlistForm.tsx,
 // app/api/waitlist). Once a PLANNED date reaches tour-dates.json (same date +
-// venue slug + time) that row wins and the PLANNED entry is ignored, so it can
+// venue slug) that row wins and the PLANNED entry is ignored, so it can
 // be removed at leisure.
 //
 // Sources, checked 2026-12-16: Comedy Bar dates confirmed by Gary 2026-12-01 and
@@ -39,25 +39,29 @@ export const LIO_ADDRESS: Record<string, string> = {
   "society-clubhouse": "967 College St",
 }
 
-function key(s: Show) {
-  return `${s.date}|${s.slug}|${s.time ?? ""}`
+function todayYMD(): string {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" })
 }
 
-/** PLANNED dates not yet in tour-dates.json. */
-function plannedOnly(listed: Show[]): Show[] {
-  const have = new Set(listed.map(key))
-  return PLANNED.filter((s) => !have.has(key(s)))
+/**
+ * Upcoming PLANNED dates not yet in tour-dates.json. One rule for the page and
+ * the waitlist route: any tour-dates row on the same date at the same venue
+ * replaces it, whatever its time spelling ("7 PM" vs "7:00 PM") or showType.
+ */
+function plannedOnly(today: string): Show[] {
+  const have = new Set(tourDates.map((s) => `${s.date}|${s.slug}`))
+  return PLANNED.filter((s) => s.date >= today && !have.has(`${s.date}|${s.slug}`))
 }
 
-/** Every show a waitlist or presale sign-up may name: the tour list plus unlisted PLANNED dates. */
+/** Every show a waitlist or presale sign-up may name: the tour list plus upcoming unlisted PLANNED dates. */
 export function waitlistableShows(): Show[] {
-  return [...tourDates, ...plannedOnly(tourDates)]
+  return [...tourDates, ...plannedOnly(todayYMD())]
 }
 
 /** Upcoming Laugh It Off dates (on or after `today`, YYYY-MM-DD), in order. */
 export function laughItOffShows(today: string): Show[] {
   const listed = tourDates.filter((s) => s.showType === "laugh_it_off")
-  return [...listed, ...plannedOnly(listed)]
+  return [...listed, ...plannedOnly(today)]
     .filter((s) => s.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""))
 }
