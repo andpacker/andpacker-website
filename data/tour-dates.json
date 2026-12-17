@@ -24,7 +24,7 @@
     "city": "Toronto, ON",
     "venue": "Society Clubhouse",
     "ticketUrl": "https://www.eventbrite.ca/e/day-care-comedy-bring-baby-to-stand-up-for-grown-ups-to-west-tickets-2004872336127",
-    "status": "on_sale",
+    "status": "low_tickets",
     "time": "1 PM",
     "showType": "day_care_comedy"
   },
@@ -33,7 +33,7 @@
     "date": "2027-01-15",
     "city": "London, ON",
     "venue": "Comedy & Co.",
-    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a280f7086e41a-0effb0144cbdd8-1f525637-e1000-1a280f7086e41a",
+    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a285792589508-0363f1e75bddaf8-1f525637-e1000-1a285792589509",
     "status": "on_sale",
     "time": "8 PM"
   },
@@ -384,6 +384,15 @@
     "showType": "laugh_it_off"
   },
   {
+    "slug": "the-laugh-shop",
+    "date": "2027-04-07",
+    "city": "Calgary, AB",
+    "venue": "The Laugh Shop",
+    "ticketUrl": "https://laughshopcalgary.com/details/?slug=homegrown",
+    "status": "on_sale",
+    "time": "7 PM"
+  },
+  {
     "slug": "the-comic-strip-live",
     "date": "2027-04-08",
     "city": "Edmonton, AB",
@@ -427,6 +436,15 @@
     "ticketUrl": "https://www.tixr.com/groups/comicstripedmonton/events/homegrown-live-comedy-tour-2027-217006",
     "status": "on_sale",
     "time": "9:30 PM"
+  },
+  {
+    "slug": "the-laugh-shop",
+    "date": "2027-04-11",
+    "city": "Calgary, AB",
+    "venue": "The Laugh Shop",
+    "ticketUrl": "https://laughshopcalgary.com/details/?slug=homegrown",
+    "status": "on_sale",
+    "time": "6 PM"
   },
   {
     "slug": "tacoma-comedy-club-6th-and-proctor",
