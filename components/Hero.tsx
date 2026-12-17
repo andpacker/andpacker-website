@@ -19,9 +19,6 @@ export default function Hero() {
           <br />
           Packer
         </h1>
-        <p className="mt-6 text-[#888] text-lg max-w-md leading-relaxed">
-          Live comedy that hits different. Catch Andrew on tour across North America and beyond.
-        </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="#tour"
