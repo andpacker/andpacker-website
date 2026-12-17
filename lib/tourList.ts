@@ -95,9 +95,10 @@ export function showLine(show: Show) {
   return `${day}, ${mon} ${d}${show.time ? ` · ${show.time}` : ""}`
 }
 
-// Lower case, accents off, so "montreal" finds "Montréal, QC".
+// Lower case, accents off, dots and commas off: "montreal" finds "Montréal, QC",
+// "st louis" finds "St. Louis, MO", "toronto on" finds "Toronto, ON".
 export function normalize(s: string) {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim()
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[.,]/g, " ").replace(/\s+/g, " ").trim()
 }
 
 // Matches the start of the city, of the province or state, or of the whole label,
@@ -105,9 +106,9 @@ export function normalize(s: string) {
 export function cityMatches(city: string, query: string) {
   const q = normalize(query)
   if (!q) return true
-  const c = normalize(city)
-  const [name, region = ""] = c.split(",").map((p) => p.trim())
-  return c.startsWith(q) || region.startsWith(q) || name.split(/[\s.-]+/).some((w) => w.startsWith(q))
+  const [rawName, rawRegion = ""] = city.split(",")
+  const name = normalize(rawName)
+  return normalize(city).startsWith(q) || normalize(rawRegion).startsWith(q) || name.split(/[\s-]+/).some((w) => w.startsWith(q))
 }
 
 export function summary(shows: Show[]) {

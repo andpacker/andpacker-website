@@ -4,7 +4,8 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { tourDates, type Show } from "@/lib/tour";
 import cityCoords from "@/data/city-coords.json";
-import ShowTypeBadge, { ComingSoonTag, LowTicketsTag } from "@/components/ShowTypeBadge";
+import ShowTypeBadge, { ComingSoonTag, LowTicketsTag, SoldOutTag } from "@/components/ShowTypeBadge";
+import { getTodayYMD } from "@/app/shows/[slug]/venueShows";
 import WaitlistForm from "@/components/WaitlistForm";
 import {
   cityMatches,
@@ -104,14 +105,25 @@ export default function TourDates() {
   const [locateFailed, setLocateFailed] = useState(false);
   const [miles, setMiles] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  // Each NEAR ME attempt gets a number; a late answer from an older attempt is ignored.
+  const attempt = useRef(0);
 
   useEffect(() => {
     setMiles(navigator.language === "en-US");
   }, []);
 
+  // Past shows drop off after mount, not during render: the home page is built
+  // once at deploy, so filtering on the server would freeze yesterday's list into
+  // the HTML and the browser's first render would disagree with it. A show stays
+  // listed through its own day (Toronto calendar date, like the /shows pages),
+  // so a 10 PM show is still there at 9 PM.
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => {
+    setToday(getTodayYMD());
+  }, []);
   const upcomingShows = useMemo(
-    () => tourDates.filter((s) => new Date(s.date + "T23:59:59Z") >= new Date()),
-    []
+    () => (today ? tourDates.filter((s) => s.date >= today) : tourDates),
+    [today]
   );
   const total = summary(upcomingShows);
 
@@ -134,6 +146,7 @@ export default function TourDates() {
     : groups;
 
   function failLocate() {
+    attempt.current++;
     setLocating(false);
     setNearMe(false);
     setLocateFailed(true);
@@ -141,6 +154,7 @@ export default function TourDates() {
   }
 
   function toggleNearMe() {
+    if (locating) return;
     if (nearMe) {
       setNearMe(false);
       return;
@@ -153,13 +167,25 @@ export default function TourDates() {
     }
     if (!("geolocation" in navigator)) return failLocate();
     setLocating(true);
+    const mine = ++attempt.current;
+    // The browser's own timeout only starts once permission is given, so a prompt
+    // that is ignored or dismissed would never answer. Our own 8 second limit
+    // covers that.
+    const timer = setTimeout(() => {
+      if (attempt.current === mine) failLocate();
+    }, 8000);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        clearTimeout(timer);
+        if (attempt.current !== mine) return;
         setHere([pos.coords.latitude, pos.coords.longitude]);
         setNearMe(true);
         setLocating(false);
       },
-      failLocate,
+      () => {
+        clearTimeout(timer);
+        if (attempt.current === mine) failLocate();
+      },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
     );
   }
@@ -230,8 +256,8 @@ export default function TourDates() {
                 type="button"
                 onClick={toggleNearMe}
                 aria-pressed={nearMe}
-                disabled={locating}
-                className={`${DISPLAY} h-14 flex-shrink-0 flex items-center gap-2 px-4 font-bold uppercase tracking-widest text-base transition-colors ${
+                aria-busy={locating}
+                className={`${DISPLAY} h-14 flex-shrink-0 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 font-bold uppercase tracking-widest text-sm sm:text-base transition-colors ${
                   nearMe ? "bg-[#0D41CB] border border-[#0D41CB] text-white" : "border border-[#333] text-white hover:border-white"
                 }`}
               >
@@ -271,17 +297,22 @@ export default function TourDates() {
                         type="button"
                         onClick={() => setOpenRow(open ? null : g.key)}
                         aria-expanded={open}
-                        aria-controls={panelId}
-                        className="w-full min-h-[56px] py-4 flex items-center gap-4 text-left hover:bg-[#0f0f0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-colors"
+                        aria-controls={open ? panelId : undefined}
+                        className="w-full min-h-[56px] py-4 flex items-center gap-3 sm:gap-4 text-left hover:bg-[#0f0f0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-colors"
                       >
-                        <span className="w-[8.5rem] flex-shrink-0">
-                          <span className={`${DISPLAY} block font-extrabold text-white text-2xl leading-tight whitespace-nowrap`}>{dates.date}</span>
+                        <span className="w-[7rem] sm:w-[8.5rem] flex-shrink-0">
+                          <span className={`${DISPLAY} block font-extrabold text-white text-xl sm:text-2xl leading-tight whitespace-nowrap`}>{dates.date}</span>
                           <span className="block text-[#888] text-sm tracking-wide">{dates.weekday}</span>
                         </span>
                         <span className="flex-1 min-w-0">
-                          <span className="block text-white text-lg leading-snug">{g.city}</span>
+                          <span className="block text-white text-base sm:text-lg leading-snug">{g.city}</span>
                           <span className="flex flex-wrap gap-x-1.5">
                             <ShowTypeBadge showType={g.showType} />
+                            {g.shows.every((s) => s.status === "sold_out") ? (
+                              <SoldOutTag />
+                            ) : (
+                              g.shows.some((s) => s.status === "low_tickets") && <LowTicketsTag />
+                            )}
                           </span>
                           {showNear && (
                             <span className="block text-[#888] text-sm">{km === undefined ? "Distance unknown" : distanceLabel(km, miles)}</span>
