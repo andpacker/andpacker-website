@@ -100,6 +100,18 @@ export const RELEASED: City[] = [
     dates: "Sat May 1",
     shows: [{ label: "7:00 PM", eventbriteId: "2005922389866" }],
   },
+  {
+    // Our own Eventbrite events (public Dec 17 at noon ET). Andrew, Dec 17: "Pin + homegrown".
+    city: "St. John's, NL",
+    venue: "Station Lounge",
+    dates: "Fri May 7 + Sat May 8",
+    shows: [
+      { label: "Fri 7:00 PM", eventbriteId: "2006912887471" },
+      { label: "Fri 9:30 PM", eventbriteId: "2006913258581" },
+      { label: "Sat 7:00 PM", eventbriteId: "2006913259584" },
+      { label: "Sat 9:30 PM", eventbriteId: "2006913266605" },
+    ],
+  },
 ]
 
 /** The ticket link for a show, with the visitor's aff code on our own Eventbrite events. "" = no link yet. */

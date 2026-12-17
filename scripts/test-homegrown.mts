@@ -39,11 +39,12 @@ test("no staged event id anywhere in the page data", () => {
   for (const id of STAGED) assert.ok(!blob.includes(id), `staged id ${id} is on the page`)
 })
 
-test("released Eventbrite shows are exactly the seven going public Dec 10 (six + Regina)", () => {
+test("released Eventbrite shows: the seven from Dec 10 (six + Regina) + St. John's 4 (Dec 17)", () => {
   const ids = RELEASED.flatMap((c) => c.shows.map((s) => s.eventbriteId).filter(Boolean)).sort()
   assert.deepEqual(ids, [
     "2005497166010", "2005515784699", "2005517490802", "2005517503841", "2005618120789", "2005618321389",
     "2005922389866",
+    "2006912887471", "2006913258581", "2006913259584", "2006913266605",
   ])
 })
 
@@ -132,4 +133,11 @@ test("bounced person is never retried; a failed tag is never reported as success
   assert.equal((await joinNotify(k.kit, valid({ email: "b@x.com", city: "Moncton, NB" }))).ok, false)
   k.fail.add("tag:Moncton, NB")
   assert.equal((await joinNotify(k.kit, valid({ email: "c@x.com", city: "Moncton, NB" }))).ok, false)
+})
+
+test("St. John's: 4 shows, each on its own Eventbrite event with the aff code", () => {
+  const r = RELEASED.find((c) => c.city === "St. John's, NL")!
+  assert.ok(r && r.shows.length === 4)
+  assert.equal(ticketUrl(r.shows[1], "che"), "https://www.eventbrite.ca/e/2006913258581?aff=che")
+  assert.equal(new Set(r.shows.map((s) => s.label)).size, 4)
 })
