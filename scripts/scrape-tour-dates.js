@@ -45,6 +45,7 @@ const {
   applyStatusOverrides,
   overrideFor,
 } = require("./eventbrite-status");
+const { pinnedToAdd } = require("./pinned-shows");
 
 const PUNCHUP_URL = "https://punchup.live/AndrewPacker";
 // punchup's own event links (relative or absolute), never Eventbrite's /e/ URLs.
@@ -461,6 +462,12 @@ async function main() {
     };
     if (soldOutNoUrl) soldOutFallbackUrl.set(entry, show.eventHref || PUNCHUP_URL);
     enriched.push(entry);
+  }
+
+  // Shows on Andrew's own Eventbrite that punchup does not carry yet (./pinned-shows.js).
+  for (const row of pinnedToAdd(enriched)) {
+    console.log(`Pinned show added: ${row.date} ${row.time} | ${row.city} | ${row.venue}`);
+    enriched.push(row);
   }
 
   // Sort chronologically and remove past shows
