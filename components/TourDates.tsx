@@ -349,8 +349,8 @@ export default function TourDates() {
 
         <div className="mt-12 flex justify-center">
           <Image
-            src="/birth-plan-tour-poster.jpg"
-            alt="Andrew Packer Birth Plan Tour poster, listing the tour dates and cities from October 2026 to February 2027"
+            src="/birth-plan-2027-poster.jpg"
+            alt="Andrew Packer Birth Plan 2027 comedy tour poster, listing tour dates and cities from January to June 2027"
             width={1080}
             height={1350}
             sizes="(max-width: 624px) calc(100vw - 48px), 576px"
