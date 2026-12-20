@@ -33,7 +33,7 @@
     "date": "2027-01-15",
     "city": "London, ON",
     "venue": "Comedy & Co.",
-    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a28faa47aa2ae-0ef15cb9a98c72-1f525637-e1000-1a28faa47aa2ae",
+    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a294d138a63dc-089b0aefca85cc-1f525637-e1000-1a294d138a63dc",
     "status": "on_sale",
     "time": "8 PM"
   },
@@ -43,7 +43,7 @@
     "city": "Toronto, ON",
     "venue": "Reid's Distillery",
     "ticketUrl": "https://www.eventbrite.ca/e/day-care-comedy-bring-baby-to-stand-up-for-grown-ups-to-east-tickets-2004872340139",
-    "status": "on_sale",
+    "status": "low_tickets",
     "time": "1 PM",
     "showType": "day_care_comedy"
   },
