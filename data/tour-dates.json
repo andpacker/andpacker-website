@@ -24,7 +24,7 @@
     "city": "Toronto, ON",
     "venue": "Society Clubhouse",
     "ticketUrl": "https://www.eventbrite.ca/e/day-care-comedy-bring-baby-to-stand-up-for-grown-ups-to-west-tickets-2004872336127",
-    "status": "low_tickets",
+    "status": "sold_out",
     "time": "1 PM",
     "showType": "day_care_comedy"
   },
@@ -33,7 +33,7 @@
     "date": "2027-01-15",
     "city": "London, ON",
     "venue": "Comedy & Co.",
-    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a2bf1cac9f4c5-042a3798ff45108-1f525637-e1000-1a2bf1cac9f4c5",
+    "ticketUrl": "https://ticketmaster.evyy.net/c/4727849/264167/4272?u=https%253A%252F%252Fwww.ticketweb.ca%252Fevent%252F-andrew-packer-comedy-co-tickets%252F15094963%253Fpl%253DComedyCo&subId1=comedian-page&subId2=%24device%3A1a2c3be58963ad-0e9f305fab98d3-1f525637-e1000-1a2c3be58963ad",
     "status": "on_sale",
     "time": "8 PM"
   },
